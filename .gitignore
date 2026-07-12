@@ -17,3 +17,4 @@ db.sqlite3
 
 # pytest
 .pytest_cache/
+.DS_Store
