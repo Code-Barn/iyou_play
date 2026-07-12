@@ -597,7 +597,8 @@ iyou_play/
 │   ├── __init__.py
 │   ├── asgi.py
 │   ├── settings.py                   # OIDC-only auth, session/cookie isolation
-│   └── urls.py                       # Root URL configuration
+│   ├── urls.py                       # Root URL configuration
+│   └── wsgi.py                       # WSGI entry point
 ├── templates/
 │   ├── base.html                     # Layer 2: Theme-reactive shell frame
 │   ├── includes/

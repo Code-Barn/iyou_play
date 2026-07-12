@@ -103,7 +103,8 @@ iyou_play/
 ├── config/
 │   ├── settings.py               # OIDC-only auth, session isolation
 │   ├── urls.py                   # Root URL configuration
-│   └── asgi.py
+│   ├── asgi.py
+│   └── wsgi.py
 ├── templates/
 │   ├── base.html
 │   ├── includes/
