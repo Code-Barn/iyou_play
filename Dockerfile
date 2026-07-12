@@ -19,12 +19,12 @@ RUN apt-get update && \
 COPY pyproject.toml uv.lock ./
 
 RUN chown -R play:play /app && \
-    su play -c "uv sync --frozen --no-dev --no-install-project"
+    runuser -u play -- uv sync --frozen --no-dev --no-install-project
 
 COPY . .
 
 RUN chown -R play:play /app && \
-    su play -c "uv sync --frozen --no-dev"
+    runuser -u play -- uv sync --frozen --no-dev
 
 USER play
 ENV HOME=/app
