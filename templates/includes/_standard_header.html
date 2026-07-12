@@ -1,48 +1,22 @@
-<header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 px-6 py-3 flex items-center justify-between font-mono text-sm shadow-sm pt-5">
+<header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 px-6 py-3 flex items-center justify-between font-mono text-sm shadow-sm pt-5">
     <div class="flex items-center space-x-2">
-        <span class="font-bold tracking-tight text-emerald-600 dark:text-emerald-400">iyou_</span>
-        <span class="text-slate-500 font-semibold">play</span>
+        <span class="font-bold tracking-tight text-amber-600 dark:text-amber-400">iyou_</span>
+        <span class="text-slate-500 font-semibold">{{ app_prefix|default:"play" }}</span>
     </div>
 
     <div class="flex items-center space-x-4 text-xs">
-        {% if user.is_authenticated %}
+        {% if request.user.is_authenticated %}
             <div class="flex items-center space-x-2 bg-slate-100 dark:bg-slate-800 px-3 py-1 rounded border border-slate-200 dark:border-slate-700">
                 <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-slate-600 dark:text-slate-300">sovereign: active</span>
+                <span class="text-slate-600 dark:text-slate-300 max-w-[240px] truncate" title="{{ request.user.username }}">{{ request.user.username }}</span>
             </div>
-            <a href="{% url 'admin:logout' %}" class="text-slate-400 hover:text-rose-500 transition-colors duration-150">sign out</a>
+            <a href="{% url 'oidc_logout' %}" class="text-slate-400 hover:text-rose-500 transition-colors duration-150">Sign Out</a>
         {% else %}
             <div class="flex items-center space-x-2">
                 <span class="inline-block w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                <span class="text-slate-400 italic">sovereign: unsigned</span>
+                <span class="text-slate-400 italic">Sovereign Key Required</span>
             </div>
-            <a href="{% url 'oidc:oidc_authentication_init' %}" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3 py-1 rounded transition-colors duration-150 shadow-sm">sovereign login</a>
+            <a href="{% url 'oidc_authentication_init' %}" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3 py-1 rounded transition-colors duration-150 shadow-sm">Sign In</a>
         {% endif %}
-
-        <button id="theme-toggle"
-                class="px-2 py-1 text-[10px] font-mono text-slate-500 hover:text-white border border-slate-200 dark:border-slate-700 rounded transition-colors duration-150"
-                title="Toggle theme mode">
-            {% if theme_mode == 'auditor' %}stealth{% else %}auditor{% endif %}
-        </button>
     </div>
 </header>
-<script>
-(function() {
-  var btn = document.getElementById('theme-toggle');
-  if (!btn) return;
-  btn.addEventListener('click', function() {
-    var current = document.cookie.match(/play_theme=(\w+)/);
-    var mode = (current && current[1] === 'auditor') ? 'stealth' : 'auditor';
-    document.cookie = 'play_theme=' + mode + ';path=/;max-age=31536000;SameSite=Lax';
-    if (mode === 'auditor') {
-      document.body.classList.remove('bg-[#0B0F19]', 'text-white');
-      document.body.classList.add('bg-[#F9FAFB]', 'text-[#111827]');
-    } else {
-      document.body.classList.remove('bg-[#F9FAFB]', 'text-[#111827]');
-      document.body.classList.add('bg-[#0B0F19]', 'text-white');
-    }
-    var label = mode === 'auditor' ? 'stealth' : 'auditor';
-    btn.textContent = label;
-  });
-})();
-</script>
