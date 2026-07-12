@@ -1,0 +1,45 @@
+<div class="eco-bar flex items-center gap-4 px-4 py-2 bg-[#0B0F19] border-b border-white/10 text-sm font-mono">
+  <span class="eco-label text-[#10B981] font-bold tracking-wider">iyou</span>
+  <nav class="eco-nav flex gap-3">
+    <a href="https://wun.iyou.me"
+       class="eco-link text-gray-400 hover:text-white transition-colors">wun</a>
+    <a href="https://talk.iyou.me"
+       class="eco-link text-gray-400 hover:text-white transition-colors">talk</a>
+    <a href="https://clar.iyou.me"
+       class="eco-link text-gray-400 hover:text-white transition-colors">clar</a>
+    <a href="https://play.iyou.me"
+       class="eco-link text-[#10B981] font-semibold">play</a>
+  </nav>
+  <span id="mesh-badge"
+        class="mesh-badge ml-auto px-2 py-0.5 rounded text-xs bg-white/5 text-gray-500"
+        title="Signature bridge status">
+    bridge: offline
+  </span>
+</div>
+<script>
+(function() {
+  var badge = document.getElementById('mesh-badge');
+  if (!badge) return;
+  function probe() {
+    var ctrl = new AbortController();
+    var timer = setTimeout(function() { ctrl.abort(); }, 300);
+    fetch('http://127.0.0.1:9001/', { mode: 'no-cors', signal: ctrl.signal })
+      .then(function() {
+        clearTimeout(timer);
+        badge.textContent = 'bridge: online';
+        badge.classList.add('mesh-active');
+        badge.classList.remove('bg-white/5', 'text-gray-500');
+        badge.classList.add('bg-[#10B981]/20', 'text-[#10B981]');
+      })
+      .catch(function() {
+        clearTimeout(timer);
+        badge.textContent = 'bridge: offline';
+        badge.classList.remove('mesh-active');
+        badge.classList.add('bg-white/5', 'text-gray-500');
+        badge.classList.remove('bg-[#10B981]/20', 'text-[#10B981]');
+      });
+  }
+  probe();
+  setInterval(probe, 15000);
+})();
+</script>

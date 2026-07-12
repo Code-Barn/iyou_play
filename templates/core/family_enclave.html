@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Family Enclave -- iyou play{% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold tracking-tight mb-4">Family Enclave</h1>
+  <p class="text-sm text-gray-400 font-mono mb-6">
+    Blind token vectors for your registered dependents.
+  </p>
+
+  {% if dependents %}
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm font-mono">
+        <thead>
+          <tr class="border-b border-white/10 text-gray-500 text-left">
+            <th class="px-3 py-2">Slot ID</th>
+            <th class="px-3 py-2">Index</th>
+            <th class="px-3 py-2">Age Bracket Credential</th>
+            <th class="px-3 py-2">Resolved Label</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for dep in dependents %}
+            <tr class="border-b border-white/5 hover:bg-white/5 transition-colors"
+                data-dependent-index="{{ dep.dependent_index }}">
+              <td class="px-3 py-2 text-gray-400">{{ dep.id }}</td>
+              <td class="px-3 py-2 text-gray-300">{{ dep.dependent_index }}</td>
+              <td class="px-3 py-2 text-gray-500">{{ dep.age_bracket_credential }}</td>
+              <td class="px-3 py-2 text-gray-300" data-dependent-label></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="p-6 rounded border border-white/10 bg-white/5 text-gray-500 font-mono text-sm">
+      No dependent token slots registered.
+    </div>
+  {% endif %}
+</div>
+<script>
+(function() {
+  var rows = document.querySelectorAll('tr[data-dependent-index]');
+  rows.forEach(function(row) {
+    var idx = row.getAttribute('data-dependent-index');
+    var label = row.querySelector('[data-dependent-label]');
+    if (!label) return;
+    var ctrl = new AbortController();
+    var timer = setTimeout(function() { ctrl.abort(); }, 300);
+    fetch('http://127.0.0.1:9001/vault/resolve/?index=' + encodeURIComponent(idx), {
+      signal: ctrl.signal
+    })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      clearTimeout(timer);
+      if (data && data.name) {
+        label.textContent = data.name;
+      } else {
+        label.textContent = '\u2014';
+      }
+    })
+    .catch(function() {
+      clearTimeout(timer);
+      label.textContent = '\u2014';
+    });
+  });
+})();
+</script>
+{% endblock %}

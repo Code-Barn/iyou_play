@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}iyou play{% endblock %}</title>
+</head>
+<body class="{% if theme_mode == 'auditor' %}bg-[#F9FAFB] text-[#111827]{% else %}bg-[#0B0F19] text-white{% endif %} min-h-screen font-sans antialiased">
+  {% include "includes/_ecosystem_bar.html" %}
+  {% include "includes/_standard_header.html" %}
+  <main class="container mx-auto px-4 py-6">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

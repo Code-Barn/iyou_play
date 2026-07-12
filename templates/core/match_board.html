@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Match Board -- iyou play{% endblock %}
+{% block content %}
+<div class="mb-6">
+  <div class="flex items-center gap-3 mb-4">
+    <h1 class="text-2xl font-bold tracking-tight">Match Board</h1>
+    {% if scope_label %}
+      <span class="scope-ribbon px-3 py-1 text-xs font-mono font-bold rounded bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/30">
+        SCOPE: {{ scope_label }}
+      </span>
+    {% endif %}
+  </div>
+
+  {% if not scope_label %}
+    <div class="p-6 rounded border border-white/10 bg-white/5 text-gray-400 font-mono text-sm">
+      Browse from a localized regional coordinate to view match allocations.
+      <br>
+      <span class="text-gray-500">Example: dkc.il.us.play.iyou.me</span>
+    </div>
+  {% elif matches %}
+    <div class="grid gap-4">
+      {% for match in matches %}
+        {% if match.visibility_tier == "YOUTH_RESTRICTED" %}
+        <div class="match-card p-4 rounded border-l-4 border-amber-500 bg-[#111625]">
+          <div class="flex items-center justify-between mb-2">
+            <span class="tag px-2 py-0.5 text-xs font-mono rounded bg-amber-500/20 text-amber-400">
+              {{ match.activity_tag }}
+            </span>
+            <span class="text-xs text-amber-500 font-mono font-bold">
+              [SECURE YOUTH COORDINATE - CAPABILITY GATE ACTIVE]
+            </span>
+          </div>
+        {% else %}
+        <div class="match-card p-4 rounded border border-white/10 bg-white/5 hover:border-[#10B981]/30 transition-colors">
+          <div class="flex items-center justify-between mb-2">
+            <span class="tag px-2 py-0.5 text-xs font-mono rounded bg-white/10 text-gray-300">
+              {{ match.activity_tag }}
+            </span>
+            <span class="text-xs text-gray-500 font-mono">
+              {{ match.max_players }} max
+            </span>
+          </div>
+        {% endif %}
+          <p class="text-sm text-gray-400 mb-3">
+            Venue: {{ match.venue.venue_slug }} &middot; {{ match.venue.venue_type }}
+          </p>
+          <a href="{% url 'core:venue_redirect' venue_id=match.venue.pk %}"
+             class="inline-block px-3 py-1 text-xs font-mono text-[#10B981] border border-[#10B981]/30 rounded hover:bg-[#10B981]/10 transition-colors">
+            coordinate booking &rarr;
+          </a>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="p-6 rounded border border-white/10 bg-white/5 text-gray-500 font-mono text-sm">
+      No active matches in this region.
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
