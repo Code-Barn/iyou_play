@@ -4,27 +4,27 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_SYSTEM_TARGET=true
 
+RUN addgroup --system play && \
+    adduser --system --ingroup play play
+
 WORKDIR /app
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends curl && \
     curl -LsSf https://astral.sh/uv/install.sh | sh && \
+    cp /root/.local/bin/uv /usr/local/bin/uv && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-ENV PATH="/root/.local/bin:${PATH}"
-
 COPY pyproject.toml uv.lock ./
 
-RUN uv sync --frozen --no-dev --no-install-project
+RUN chown -R play:play /app && \
+    su play -c "uv sync --frozen --no-dev --no-install-project"
 
 COPY . .
 
-RUN uv sync --frozen --no-dev
-
-RUN addgroup --system play && \
-    adduser --system --ingroup play play && \
-    chown -R play:play /app
+RUN chown -R play:play /app && \
+    su play -c "uv sync --frozen --no-dev"
 
 USER play
 ENV HOME=/app
