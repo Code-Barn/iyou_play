@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     UV_SYSTEM_TARGET=true
 
 RUN addgroup --system play && \
-    adduser --system --ingroup play play
+    adduser --system --ingroup play --home /app --no-create-home play
 
 WORKDIR /app
 
@@ -19,12 +19,12 @@ RUN apt-get update && \
 COPY pyproject.toml uv.lock ./
 
 RUN chown -R play:play /app && \
-    HOME=/app runuser -u play -- uv sync --frozen --no-dev --no-install-project
+    runuser -u play -- uv sync --frozen --no-dev --no-install-project
 
 COPY . .
 
 RUN chown -R play:play /app && \
-    HOME=/app runuser -u play -- uv sync --frozen --no-dev
+    runuser -u play -- uv sync --frozen --no-dev
 
 USER play
 ENV HOME=/app
