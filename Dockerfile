@@ -27,6 +27,7 @@ RUN addgroup --system play && \
     chown -R play:play /app
 
 USER play
+ENV HOME=/app
 
 EXPOSE 8000
 
