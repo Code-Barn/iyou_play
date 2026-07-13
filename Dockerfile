@@ -8,6 +8,7 @@ RUN addgroup --system play && \
     adduser --system --ingroup play --home /app --no-create-home play
 
 WORKDIR /app
+RUN chown play:play /app
 
 RUN apt-get update && \
     apt-get install -y --no-install-recommends curl && \
@@ -16,15 +17,13 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-COPY pyproject.toml uv.lock ./
+COPY --chown=play:play pyproject.toml uv.lock ./
 
-RUN chown -R play:play /app && \
-    runuser -u play -- uv sync --frozen --no-dev --no-install-project
+RUN runuser -u play -- uv sync --frozen --no-dev --no-install-project
 
-COPY . .
+COPY --chown=play:play . .
 
-RUN chown -R play:play /app && \
-    runuser -u play -- uv sync --frozen --no-dev
+RUN runuser -u play -- uv sync --frozen --no-dev
 
 USER play
 ENV HOME=/app
