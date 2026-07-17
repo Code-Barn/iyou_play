@@ -41,6 +41,7 @@ MIDDLEWARE = [
 ]
 
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+USE_X_FORWARDED_HOST = True
 
 ROOT_URLCONF = "config.urls"
 
@@ -70,7 +71,7 @@ DATABASES = {
 AUTH_PASSWORD_VALIDATORS = []
 
 AUTHENTICATION_BACKENDS = [
-    "mozilla_django_oidc.auth.OIDCAuthenticationBackend",
+    "apps.core.auth_pkce.PKCEAuthenticationBackend",
 ]
 
 SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
@@ -93,8 +94,8 @@ STATIC_URL = "static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-OIDC_RP_CLIENT_ID = env("OIDC_RP_CLIENT_ID", default="iyou-play")
-OIDC_RP_CLIENT_SECRET = env("OIDC_RP_CLIENT_SECRET", default="")
+OIDC_RP_CLIENT_ID = env("OIDC_RP_CLIENT_ID", default="iyou-play-satellite-client")
+OIDC_RP_SCOPES = "openid profile email"
 OIDC_OP_BASE_URL = env("OIDC_OP_BASE_URL", default="https://accounts.iyou.me")
 OIDC_RP_SIGN_ALGO = env("OIDC_RP_SIGN_ALGO", default="RS256")
 OIDC_OP_TOKEN_ENDPOINT = env(
@@ -113,4 +114,13 @@ OIDC_OP_JWKS_ENDPOINT = env(
     "OIDC_OP_JWKS_ENDPOINT",
     default="https://accounts.iyou.me/jwks",
 )
-OIDC_RP_CALLBACK_URL = env("OIDC_RP_CALLBACK_URL")
+OIDC_RP_CALLBACK_URL = env(
+    "OIDC_RP_CALLBACK_URL",
+    default="https://play.iyou.me/oidc/callback/",
+)
+OIDC_AUTHENTICATION_CALLBACK_URL = "oidc_authentication_callback"
+LOGIN_REDIRECT_URL = "/"
+LOGIN_REDIRECT_URL_FAILURE = "/"
+
+ADMIN_DID = env.str("ADMIN_DID", default="")
+LOGOUT_REDIRECT_URL = "/"
