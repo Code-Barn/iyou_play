@@ -40,6 +40,8 @@ MIDDLEWARE = [
     "apps.core.middleware.GeographicRoutingMiddleware",
 ]
 
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 ROOT_URLCONF = "config.urls"
 
 TEMPLATES = [
@@ -111,3 +113,4 @@ OIDC_OP_JWKS_ENDPOINT = env(
     "OIDC_OP_JWKS_ENDPOINT",
     default="https://accounts.iyou.me/jwks",
 )
+OIDC_RP_CALLBACK_URL = env("OIDC_RP_CALLBACK_URL")
