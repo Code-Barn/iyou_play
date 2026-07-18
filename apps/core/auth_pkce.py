@@ -54,7 +54,7 @@ from base64 import urlsafe_b64encode
 from urllib.parse import urlencode
 
 import requests
-from django.contrib.auth.backends import BaseBackend
+from django.contrib.auth.backends import ModelBackend
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from mozilla_django_oidc.utils import (
@@ -240,7 +240,7 @@ class PKCEOIDCAuthenticationCallbackView(OIDCAuthenticationCallbackView):
 # Authentication Backend — PKCE-only, no client_secret required
 # ---------------------------------------------------------------------------
 
-class PKCEAuthenticationBackend(BaseBackend):
+class PKCEAuthenticationBackend(ModelBackend):
     """Authenticate via iyou_idp using an authorization code + PKCE
     code_verifier.
 
