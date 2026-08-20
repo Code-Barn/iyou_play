@@ -1,66 +1,32 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script>
+    (function() {
+      const cookieMatch = document.cookie.match(/(?:^|; )play_theme=([^;]*)/);
+      const theme = cookieMatch ? decodeURIComponent(cookieMatch[1]) : (localStorage.getItem('play_theme') || 'dark');
+      if (theme === 'dark' || theme === 'stealth') {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block title %}iyou_play{% endblock %}</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: #0B0F19;
-      color: #F0F0F0;
-      font-family: "SF Mono", "Cascadia Code", "Fira Code", "Consolas", monospace;
-      line-height: 1.6;
-      min-height: 100vh;
-    }
-    a { color: #F0B90B; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.5rem; }
-    .card {
-      background: #151B2B;
-      border: 1px solid #2A324A;
-      border-radius: 6px;
-      padding: 1.5rem;
-    }
-    .card + .card { margin-top: 1rem; }
-    h1, h2, h3 { font-weight: 600; letter-spacing: 0.02em; }
-    h1 { font-size: 1.75rem; }
-    h2 { font-size: 1.35rem; color: #F0B90B; margin-bottom: 0.75rem; }
-    hr { border: none; border-top: 1px solid #2A324A; margin: 1.5rem 0; }
-    .badge {
-      display: inline-block;
-      padding: 0.15rem 0.5rem;
-      font-size: 0.7rem;
-      font-weight: 600;
-      border-radius: 3px;
-      letter-spacing: 0.05em;
-    }
-    .btn {
-      display: inline-block;
-      padding: 0.5rem 1.25rem;
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid #F0B90B;
-      background: transparent;
-      color: #F0B90B;
-      border-radius: 4px;
-      transition: background 0.15s, color 0.15s;
-    }
-    .btn:hover { background: #F0B90B; color: #0B0F19; text-decoration: none; }
-    .btn-danger { border-color: #EF4444; color: #EF4444; }
-    .btn-danger:hover { background: #EF4444; color: #0B0F19; }
-  </style>
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+  {% include "includes/_tailwind_safe_init.html" %}
   {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body class="min-h-screen flex flex-col transition-colors duration-200 bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-gray-200">
   {% include "includes/_ecosystem_bar.html" %}
   {% include "includes/_standard_header.html" %}
   <main class="container">
     {% block content %}{% endblock %}
   </main>
+  <script src="{% static 'js/theme.js' %}"></script>
   {% block extra_body %}{% endblock %}
 </body>
 </html>
