@@ -1,8 +1,8 @@
 from django.contrib import admin
 from django.urls import include, path
-from mozilla_django_oidc.views import OIDCLogoutView
 
 from apps.core.auth_pkce import (
+    PKCEOIDCLogoutView,
     PKCEOIDCAuthenticationCallbackView,
     PKCEOIDCAuthenticationRequestView,
 )
@@ -20,7 +20,7 @@ urlpatterns = [
     ),
     path(
         "oidc/logout/",
-        OIDCLogoutView.as_view(),
+        PKCEOIDCLogoutView.as_view(),
         name="oidc_logout",
     ),
     path("", include("apps.core.urls")),
